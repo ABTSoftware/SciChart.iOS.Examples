@@ -94,14 +94,7 @@
 }
 
 - (void)p_SCD_navigateHome {
-    CATransition *transition = [CATransition new];
-    transition.duration = 0.25;
-    transition.type = kCATransitionPush;
-    transition.subtype = kCATransitionFromLeft;
-    transition.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseOut];
-    [self.view.window.layer addAnimation:transition forKey:kCATransition];
-    
-    [self.navigationController popViewControllerAnimated:false];
+    [self.navigationController popViewControllerAnimated:YES];
 }
 
 - (void)p_SCD_showSettings {

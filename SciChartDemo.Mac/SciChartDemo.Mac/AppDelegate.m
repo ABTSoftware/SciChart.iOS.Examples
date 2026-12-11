@@ -25,13 +25,8 @@
 @implementation AppDelegate
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification {
-    NSSize screenSize = NSScreen.mainScreen.frame.size;
     NSSize windowSize = NSMakeSize(1400, 800);
-    NSRect rect = NSMakeRect(screenSize.width / 2 - windowSize.width / 2,
-                             screenSize.height / 2 - windowSize.height / 2,
-                             windowSize.width,
-                             windowSize.height);
-    
+
 //    NSWindow *window = [NSWindow windowWithContentViewController:[SCDSplitViewController new]];
     
     NSStoryboard *mainStoryBoard = [NSStoryboard storyboardWithName:@"SCDMainStoryboard" bundle:[NSBundle mainBundle]];
@@ -45,8 +40,10 @@
         // window.toolbarStyle = NSWindowToolbarStyleUnified;
     }
     
+    // Size the window, then let AppKit centre it on the screen it's shown on (the main screen may be another display).
+    [window setFrame:NSMakeRect(NSMinX(window.frame), NSMinY(window.frame), windowSize.width, windowSize.height) display:NO];
+    [window center];
     [window makeKeyAndOrderFront:nil];
-    [window setFrame:rect display:YES];
     
     NSKeyValueObservingOptions options = NSKeyValueObservingOptionOld | NSKeyValueObservingOptionNew | NSKeyValueObservingOptionInitial;
     [NSApplication.sharedApplication addObserver:self forKeyPath:@"effectiveAppearance" options:options context:nil];

@@ -93,10 +93,14 @@
     [self.backgroundImage.bottomAnchor constraintEqualToAnchor:self.bottomAnchor].active = YES;
 }
 
+- (BOOL)isPortrait {
+    return CGRectGetHeight(self.bounds) >= CGRectGetWidth(self.bounds);
+}
+
 - (void)layoutSubviews {
     [super layoutSubviews];
     CGSize collectionSize = self.collectionView.frame.size;
-    if (UIInterfaceOrientationIsPortrait(UIApplication.sharedApplication.statusBarOrientation)) {
+    if (self.isPortrait) {
         _flowLayout.scrollDirection = UICollectionViewScrollDirectionVertical;
         _flowLayout.itemSize = CGSizeMake(collectionSize.width, 180);
     } else {

@@ -255,7 +255,7 @@
 			);
 			name = SciChartDemo.Mac;
 			packageProductDependencies = (
-				7FA80F9225A40FF8ED21E01F /* SciChart */,
+				EFEF21562FC664338456A933 /* SciChart */,
 			);
 			productName = SciChartDemo.Mac;
 			productReference = 9C563F6424099222002C5ED1 /* SciChart Examples.app */;
@@ -285,7 +285,7 @@
 			);
 			mainGroup = 9C563F5B24099222002C5ED1;
 			packageReferences = (
-				8EC6E55869047D770235C61D /* XCRemoteSwiftPackageReference "SciChart-SP" */,
+				11C3D203DC8ED82227AE4268 /* XCRemoteSwiftPackageReference "SciChart-SP" */,
 			);
 			productRefGroup = 9C563F6524099222002C5ED1 /* Products */;
 			projectDirPath = "";
@@ -383,7 +383,7 @@
 			baseConfigurationReference = 9CCAC1B52460184200D3F087 /* SciChartApp.Mac.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = 4RZQG425FX;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 			};
 			name = Debug;
 		};
@@ -392,7 +392,7 @@
 			baseConfigurationReference = 9CCAC1B52460184200D3F087 /* SciChartApp.Mac.xcconfig */;
 			buildSettings = {
 				DEVELOPMENT_TEAM = 4RZQG425FX;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 			};
 			name = Release;
 		};
@@ -420,18 +420,18 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		8EC6E55869047D770235C61D /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
+		11C3D203DC8ED82227AE4268 /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ABTSoftware/SciChart-SP";
 			requirement = {
 				kind = revision;
-				revision = a681915d481772533fc073ed6a5c3ac170e9957e;
+				revision = 3220b9fcf25144d0cc0b956decad37f18d74184e;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		7FA80F9225A40FF8ED21E01F /* SciChart */ = {
+		EFEF21562FC664338456A933 /* SciChart */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SciChart;
 		};

@@ -111,7 +111,7 @@
         [resultString appendString:[NSString stringWithFormat:@"\n%@ - %@", rSeries.dataSeries.seriesName, _hitTestInfo.isHit ? @"YES" : @"NO"]];
     }
 
-    _alertPresenter = [[SCDAlertPresenter alloc] initWithMessage:resultString];
+    _alertPresenter = [[SCDAlertPresenter alloc] initWithMessage:resultString presentingViewController:self];
 }
 
 @end

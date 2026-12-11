@@ -51,7 +51,7 @@
 }
 
 - (void)p_SCD_openRubberBandSettings {
-    _settingsPresenter = [[SCDSettingsPresenter alloc] initWithSettingsItems:[self p_SCD_createRubberBandSettingsItems] andIdentifier:TOOLBAR_MODIFIERS_SETTINGS];
+    _settingsPresenter = [[SCDSettingsPresenter alloc] initWithSettingsItems:[self p_SCD_createRubberBandSettingsItems] identifier:TOOLBAR_MODIFIERS_SETTINGS presentingViewController:self];
 }
 
 - (NSArray<id<ISCDToolbarItem>> *)p_SCD_createRubberBandSettingsItems {

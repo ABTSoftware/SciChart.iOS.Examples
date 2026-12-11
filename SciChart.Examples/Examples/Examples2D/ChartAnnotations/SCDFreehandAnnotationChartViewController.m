@@ -22,6 +22,9 @@
 #import "SCDLabeledSettingsItem.h"
 #import "SCDConstants.h"
 #import "SCISlider.h"
+#if TARGET_OS_IOS
+#import "SCDTopViewControllerProvider.h"
+#endif
 
 @implementation SCDFreehandAnnotationChartViewController {
     SCDSettingsPresenter *_settingsPresenter;
@@ -32,6 +35,9 @@
     NSLayoutConstraint *_topViewHeightAnchorPortrait;
     NSLayoutConstraint *_topViewWidthAnchorLandscape;
     BOOL isPortrait;
+    // whether the top view was created already - used to keep the user's choices when it's recreated for a new size
+    BOOL _isTopViewCreated;
+    BOOL _isDrawOn;
 }
 
 @synthesize freeHandModifier = _freeHandModifier;
@@ -43,10 +49,12 @@
     self.view = [SCIView new];
     self.view.autoresizingMask = SCIAutoresizingFlexible;
     isPortrait = YES;
+    _isDrawOn = YES;
     _topView = [[SCIView alloc] init];
     
 #if TARGET_OS_IOS
-    isPortrait = UIInterfaceOrientationIsPortrait(UIApplication.sharedApplication.statusBarOrientation);
+    // initial value only - updated from the view's own size in viewDidLayoutSubviews
+    isPortrait = SCDTopViewControllerProvider.isWindowPortrait;
     _topView.backgroundColor = [SCIColor fromARGBColorCode:0xFF000000];
 
 #elif TARGET_OS_OSX
@@ -66,6 +74,29 @@
     
     [self p_SCD_updateConstraints];
 }
+
+#if TARGET_OS_IOS
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+
+    // The scene can be resized at any time (iPhone Duo, iPad, iPhone Mirroring), so follow the view's own size rather than interface orientation
+    [self p_SCD_updateLayoutForSize:self.view.bounds.size];
+}
+
+- (void)p_SCD_updateLayoutForSize:(CGSize)size {
+    if (size.width <= 0 || size.height <= 0) return;
+
+    BOOL portrait = size.height >= size.width;
+    if (portrait == isPortrait) return;
+
+    isPortrait = portrait;
+    for (SCIView *subview in [_topView.subviews copy]) {
+        [subview removeFromSuperview];
+    }
+    [self p_SCD_createTopView];
+    [self p_SCD_updateConstraints];
+}
+#endif
 
 - (void)p_SCD_updateConstraints {
     [self p_SCD_removeAllConstraints];
@@ -143,10 +174,10 @@
     #if TARGET_OS_OSX
         drawSwitch.target = self;
         drawSwitch.action = @selector(drawSwitchAction:);
-        drawSwitch.state = NSControlStateValueOn;
+        drawSwitch.state = _isDrawOn ? NSControlStateValueOn : NSControlStateValueOff;
     #else
         [drawSwitch addTarget:self action:@selector(drawSwitchAction:) forControlEvents:UIControlEventTouchUpInside];
-        [drawSwitch setOn:YES];
+        [drawSwitch setOn:_isDrawOn];
     #endif
     
     SCIStackView *drawStack = [[SCIStackView alloc] initWithArrangedSubviews:@[drawLabel, drawSwitch]];
@@ -164,13 +195,13 @@
     #if TARGET_OS_OSX
         slider.minValue = 1;
         slider.maxValue = 10;
-        slider.doubleValue = 2;
+        slider.doubleValue = _isTopViewCreated ? _thickness : 2;
         slider.target = self;
         slider.action = @selector(thicknessChanged:);
     #else
         slider.minimumValue = 1;
         slider.maximumValue = 10;
-        slider.value = 2;
+        slider.value = _isTopViewCreated ? _thickness : 2;
         slider.tintColor = [SCIColor cyanColor];
         [slider addTarget:self action:@selector(thicknessChanged:) forControlEvents:UIControlEventValueChanged];
     #endif
@@ -227,7 +258,8 @@
         
         [self.colorButtons addObject:btn];
         
-        if (i == 0) {
+        BOOL isSelected = _isTopViewCreated ? color == _strokeColor : i == 0;
+        if (isSelected) {
             btn.layer.borderColor = SCIColor.redColor.CGColor;
             btn.layer.borderWidth = 1.5;
             _strokeColor = color;
@@ -315,6 +347,8 @@
         ]];
     }
 #endif
+    
+    _isTopViewCreated = YES;
 }
 
 - (void)thicknessChanged:(SCISlider *)sender {
@@ -332,6 +366,7 @@
 #else
     BOOL isOn = sender.on;
 #endif
+    _isDrawOn = isOn;
 
     _freeHandModifier.isEnabled = isOn;
     _zoomPanModifier.isEnabled = !isOn;

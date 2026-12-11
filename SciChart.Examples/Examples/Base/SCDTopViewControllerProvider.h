@@ -18,11 +18,25 @@
 
 #if TARGET_OS_IOS
 
+@class UIWindow;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface SCDTopViewControllerProvider : NSObject
 
 + (SCIViewController *)topViewController;
+
+/// View controller to present from: `viewController` itself when it's in a window - so the presentation stays in the scene
+/// the example is shown in - otherwise the top view controller of the active scene.
++ (nullable SCIViewController *)presentingViewControllerFor:(nullable SCIViewController *)viewController;
+
+/// Key window of the foreground-active window scene (falls back to the first available window).
++ (nullable UIWindow *)keyWindow;
+
+/// Whether the key window is taller than it is wide. Based on the window's size rather than interface orientation,
+/// which isn't meaningful for layout in resizable scenes (iPhone Duo, iPad, iPhone Mirroring).
+/// Prefer the view's own size once it's laid out - use this only as an initial value.
++ (BOOL)isWindowPortrait;
 
 @end
 

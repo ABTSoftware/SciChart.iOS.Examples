@@ -102,6 +102,6 @@ class HitTestAPIChart: SCDSingleChartViewController<SCIChartSurface> {
             resultString.append("\n\(rSeries.dataSeries!.seriesName!) - \(hitTestInfo.isHit ? "true" : "false")")
         }
 
-        alertPresenter = SCDAlertPresenter(message: resultString)
+        alertPresenter = SCDAlertPresenter(message: resultString, presenting: self)
     }
 }

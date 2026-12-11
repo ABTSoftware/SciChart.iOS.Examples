@@ -97,11 +97,8 @@ BOOL isSection0Cell0Expanded;
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     // Needed to eliminate separators between empty cells
     self.tableView.tableFooterView = [UIView new];
-    self.tableView.backgroundView = self.backgroundImage;
-    UIImageView *tempImageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"chartlist.background"]];
-    [tempImageView setFrame:self.tableView.frame];
-    
-    self.tableView.backgroundView = tempImageView;
+    // The table sizes its backgroundView itself.
+    self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"chartlist.background"]];
     
     self.navigationController.navigationBar.titleTextAttributes = @{
         NSFontAttributeName:[UIFont fontWithName:@"Inter-Regular" size:21],
@@ -152,14 +149,8 @@ BOOL isSection0Cell0Expanded;
 }
 
 - (void)p_SCD_navigateHome {
-    CATransition *transition = [CATransition new];
-    transition.duration = 0.25;
-    transition.type = kCATransitionPush;
-    transition.subtype = kCATransitionFromLeft;
-    transition.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseOut];
-    [self.view.window.layer addAnimation:transition forKey:kCATransition];
-    
-    [self.navigationController dismissViewControllerAnimated:NO completion:nil];
+    // The slide back to the menu is run by the presentation's transitioning delegate (SCDAppLaunchCoordinator).
+    [self.navigationController dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)p_SCD_toggleSwift {

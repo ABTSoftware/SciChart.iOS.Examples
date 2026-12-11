@@ -20,6 +20,9 @@
 #import <AppKit/NSPopUpButton.h>
 #endif
 #import "SCDPanelButton.h"
+#if TARGET_OS_IOS
+#import "SCDTopViewControllerProvider.h"
+#endif
 
 @interface SCDToolbarPopupItem ()
 
@@ -82,7 +85,8 @@
 }
 
 - (UIViewController *)p_SCD_topViewController {
-    UIViewController *topViewController = UIApplication.sharedApplication.keyWindow.rootViewController;
+    // start from the window which shows the button - with resizable / multiple scenes the key window may be a different one
+    UIViewController *topViewController = (_createdButton.window ?: SCDTopViewControllerProvider.keyWindow).rootViewController;
     while (true) {
         if (topViewController.presentedViewController) {
             topViewController = topViewController.presentedViewController;

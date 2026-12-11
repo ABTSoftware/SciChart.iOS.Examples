@@ -15,10 +15,15 @@
 //******************************************************************************
 
 #import "ISCDToolbarItem.h"
+#import "SCIViewController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface SCDSettingsPresenter : NSObject
+
+/// Shows the settings from the window of `presentingViewController` (the example), so they open in the scene the example is shown in.
+/// Falls back to the top view controller of the active scene when it's `nil` or not in a window.
+- (instancetype)initWithSettingsItems:(NSArray<id<ISCDToolbarItem>> *)settingsItems identifier:(NSString *)identifier presentingViewController:(nullable SCIViewController *)presentingViewController;
 
 - (instancetype)initWithSettingsItems:(NSArray<id<ISCDToolbarItem>> *)settingsItems andIdentifier:(NSString *)identifier;
 

@@ -105,10 +105,10 @@
     [self.container.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-16].active = YES;
     [self.container.heightAnchor constraintEqualToConstant:150].active = YES;
 
-    [self updateCell];
+    [self updateCellForPortrait:YES];
 }
 
--(void)updateCell {
+- (void)updateCellForPortrait:(BOOL)isPortrait {
     
     [self.container addSubview:self.icon];
 //    [self.icon.widthAnchor constraintEqualToConstant:100].active = YES;
@@ -120,7 +120,7 @@
     UIStackView *stackView = [[UIStackView alloc] init];
     UIStackView *stackViewT = [[UIStackView alloc] init];
     
-    if (UIInterfaceOrientationIsPortrait(UIApplication.sharedApplication.statusBarOrientation)) {
+    if (isPortrait) {
         stackView.axis = UILayoutConstraintAxisVertical;
         stackView.distribution = UIStackViewDistributionEqualSpacing;
         stackView.alignment = UIStackViewAlignmentLeading;

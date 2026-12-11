@@ -22,5 +22,8 @@
 @property (strong, nonatomic, readonly) UIImageView *backgroundImage;
 @property (strong, nonatomic, readonly) UIImageView *topLogo;
 @property (strong, nonatomic, readonly) UIButton *searchButton;
+/// Portrait when the view is taller than it is wide. Used instead of the deprecated
+/// `UIApplication.statusBarOrientation`, which does not report the real orientation in scene-based apps.
+@property (nonatomic, readonly) BOOL isPortrait;
 
 @end

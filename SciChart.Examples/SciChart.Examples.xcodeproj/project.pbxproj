@@ -2846,7 +2846,7 @@
 			name = SciChart.Examples;
 			packageProductDependencies = (
 				9C8C181C26696EE700BBDC9B /* RxSwift */,
-				2E97FDA2C2515362ABDB0202 /* SciChart */,
+				4B35E1206D77CFBB04B7DACB /* SciChart */,
 			);
 			productName = SciChart.Examples;
 			productReference = 9CC8DFA52441A7B1007978DD /* SciChart.Examples.framework */;
@@ -2878,7 +2878,7 @@
 			mainGroup = 9C95F3AE244080F800C867C2;
 			packageReferences = (
 				9C8C181B26696EE700BBDC9B /* XCRemoteSwiftPackageReference "RxSwift" */,
-				1D6CD9DE193DC0F81647354B /* XCRemoteSwiftPackageReference "SciChart-SP" */,
+				6AE17C6F258F874BF87FBF9C /* XCRemoteSwiftPackageReference "SciChart-SP" */,
 			);
 			productRefGroup = 9C95F3AE244080F800C867C2;
 			projectDirPath = "";
@@ -3314,7 +3314,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9C40FD522452E9AD00A626A3 /* SciChart.Examples.xcconfig */;
 			buildSettings = {
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 			};
 			name = Debug;
 		};
@@ -3322,7 +3323,8 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9C40FD522452E9AD00A626A3 /* SciChart.Examples.xcconfig */;
 			buildSettings = {
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 			};
 			name = Release;
 		};
@@ -3350,12 +3352,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		1D6CD9DE193DC0F81647354B /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
+		6AE17C6F258F874BF87FBF9C /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ABTSoftware/SciChart-SP";
 			requirement = {
 				kind = revision;
-				revision = a681915d481772533fc073ed6a5c3ac170e9957e;
+				revision = 3220b9fcf25144d0cc0b956decad37f18d74184e;
 			};
 		};
 		9C8C181B26696EE700BBDC9B /* XCRemoteSwiftPackageReference "RxSwift" */ = {
@@ -3369,7 +3371,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		2E97FDA2C2515362ABDB0202 /* SciChart */ = {
+		4B35E1206D77CFBB04B7DACB /* SciChart */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SciChart;
 		};

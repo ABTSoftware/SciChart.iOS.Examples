@@ -22,6 +22,8 @@
 @implementation SCDMainMenuViewController {
     SCDMainMenuView *_mainMenuView;
     NSArray<id<ISCDMenuItem>> *_items;
+    BOOL _hasLaidOut;
+    BOOL _wasPortrait;
 }
 
 - (instancetype)initWitItems:(NSArray<id<ISCDMenuItem>> *)items {
@@ -40,8 +42,17 @@
     
     self.view = _mainMenuView;
 }
-- (void)viewWillTransitionToSize:(CGSize)size withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
-{
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+
+    // Cells are styled for the menu's shape, so reload them whenever the view switches between portrait and landscape.
+    // Driven by the view's own size (not a rotation callback), since the scene can be resized at any time (iPhone Duo, iPad, iPhone Mirroring).
+    BOOL isPortrait = _mainMenuView.isPortrait;
+    if (_hasLaidOut && isPortrait == _wasPortrait) return;
+
+    _hasLaidOut = YES;
+    _wasPortrait = isPortrait;
     [_mainMenuView.collectionView reloadData];
 }
 
@@ -53,7 +64,7 @@
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     SCDMenuItemCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:SCDMenuItemCell.reuseId forIndexPath:indexPath];
-    [cell updateCell];
+    [cell updateCellForPortrait:_mainMenuView.isPortrait];
     SCDMenuItem *menuItem = _items[indexPath.row];
     [cell updateWithMenuItem:menuItem];
     return cell;

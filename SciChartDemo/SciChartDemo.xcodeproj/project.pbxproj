@@ -17,6 +17,7 @@
 		845242231C99B52D0092872B /* SCDExamplesListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 845242141C99B52D0092872B /* SCDExamplesListViewController.m */; };
 		8452423A1C99B5E50092872B /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 845242381C99B5E50092872B /* main.m */; };
 		84FDA60B205081B50046799E /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84FDA609205081B40046799E /* LaunchScreen.xib */; };
+		8F1A2B3C4D5E6F7081920A03 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F1A2B3C4D5E6F7081920A02 /* SceneDelegate.m */; };
 		9C0110C3232D3802007BD8FC /* Montserrat-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9C0110C0232D3801007BD8FC /* Montserrat-Light.otf */; };
 		9C0110C7232D3802007BD8FC /* Montserrat-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9C0110C2232D3801007BD8FC /* Montserrat-SemiBold.otf */; };
 		9C4ADB46233D5291006C5B85 /* SCDExampleListTableHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9C4ADB45233D5291006C5B85 /* SCDExampleListTableHeaderView.m */; };
@@ -100,6 +101,8 @@
 		845242141C99B52D0092872B /* SCDExamplesListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; name = SCDExamplesListViewController.m; path = SciChartDemo/ViewControllers/SCDExamplesListViewController.m; sourceTree = SOURCE_ROOT; };
 		845242381C99B5E50092872B /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = SciChartDemo/Resources/main.m; sourceTree = SOURCE_ROOT; };
 		84FDA609205081B40046799E /* LaunchScreen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LaunchScreen.xib; sourceTree = "<group>"; };
+		8F1A2B3C4D5E6F7081920A01 /* SceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SceneDelegate.h; path = SciChartDemo/SceneDelegate.h; sourceTree = SOURCE_ROOT; };
+		8F1A2B3C4D5E6F7081920A02 /* SceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SceneDelegate.m; path = SciChartDemo/SceneDelegate.m; sourceTree = SOURCE_ROOT; };
 		9C0110C0232D3801007BD8FC /* Montserrat-Light.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Montserrat-Light.otf"; sourceTree = "<group>"; };
 		9C0110C2232D3801007BD8FC /* Montserrat-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Montserrat-SemiBold.otf"; sourceTree = "<group>"; };
 		9C4ADB44233D5291006C5B85 /* SCDExampleListTableHeaderView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SCDExampleListTableHeaderView.h; sourceTree = "<group>"; };
@@ -205,6 +208,8 @@
 				9CC73BED23353BAE005238D2 /* Views */,
 				845241F91C99B4B40092872B /* AppDelegate.h */,
 				845241FA1C99B4B40092872B /* AppDelegate.m */,
+				8F1A2B3C4D5E6F7081920A01 /* SceneDelegate.h */,
+				8F1A2B3C4D5E6F7081920A02 /* SceneDelegate.m */,
 				F52D111C22EAF382009FAFF6 /* SCDAppLaunchCoordinator.h */,
 				F52D111D22EAF382009FAFF6 /* SCDAppLaunchCoordinator.m */,
 			);
@@ -367,7 +372,7 @@
 			);
 			name = SciChartDemo;
 			packageProductDependencies = (
-				0FA4974CCA7EC863F5B3335F /* SciChart */,
+				63D51D1AF26AB0F6DA8B8CA2 /* SciChart */,
 			);
 			productName = SciChartTesting;
 			productReference = 8421F55A1B4ED12F00173304 /* SciChart Examples.app */;
@@ -425,7 +430,7 @@
 			);
 			mainGroup = 8421F5511B4ED12F00173304;
 			packageReferences = (
-				1EDC9D15138682CBFE9D3FC9 /* XCRemoteSwiftPackageReference "SciChart-SP" */,
+				C8AE676BE8A8E8D5A1082B6F /* XCRemoteSwiftPackageReference "SciChart-SP" */,
 			);
 			productRefGroup = 8421F55B1B4ED12F00173304 /* Products */;
 			projectDirPath = "";
@@ -503,6 +508,7 @@
 			files = (
 				6CC00B2D248005E800E3126D /* SCDToolbarView.m in Sources */,
 				845241FD1C99B4B40092872B /* AppDelegate.m in Sources */,
+				8F1A2B3C4D5E6F7081920A03 /* SceneDelegate.m in Sources */,
 				8452423A1C99B5E50092872B /* main.m in Sources */,
 				FF3F63A51CF0EF5C00D1C133 /* OnboardingPageViewController.m in Sources */,
 				FF2164941CEE52A4001BB72F /* OnboardingViewController.m in Sources */,
@@ -568,7 +574,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9CD4792A246023080078AB78 /* SciChartApp.iOS.xcconfig */;
 			buildSettings = {
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 			};
 			name = Debug;
 		};
@@ -576,7 +582,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9CD4792A246023080078AB78 /* SciChartApp.iOS.xcconfig */;
 			buildSettings = {
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 			};
 			name = Release;
 		};
@@ -627,18 +633,18 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		1EDC9D15138682CBFE9D3FC9 /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
+		C8AE676BE8A8E8D5A1082B6F /* XCRemoteSwiftPackageReference "SciChart-SP" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ABTSoftware/SciChart-SP";
 			requirement = {
 				kind = revision;
-				revision = a681915d481772533fc073ed6a5c3ac170e9957e;
+				revision = 3220b9fcf25144d0cc0b956decad37f18d74184e;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		0FA4974CCA7EC863F5B3335F /* SciChart */ = {
+		63D51D1AF26AB0F6DA8B8CA2 /* SciChart */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SciChart;
 		};

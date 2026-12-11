@@ -29,6 +29,10 @@
 }
 
 - (instancetype)initWithMessage:(NSString *)message {
+    return [self initWithMessage:message presentingViewController:nil];
+}
+
+- (instancetype)initWithMessage:(NSString *)message presentingViewController:(SCIViewController *)presentingViewController {
     self = [super init];
     if (self) {
 #if TARGET_OS_OSX
@@ -39,7 +43,7 @@
 #elif TARGET_OS_IOS
         _alertPopup = [UIAlertController alertControllerWithTitle:@"HitTestInfo" message:message preferredStyle:UIAlertControllerStyleAlert];
         
-        [SCDTopViewControllerProvider.topViewController presentViewController:_alertPopup animated:YES completion:nil];
+        [[SCDTopViewControllerProvider presentingViewControllerFor:presentingViewController] presentViewController:_alertPopup animated:YES completion:nil];
         
         [self performSelector:@selector(dismissAlert) withObject:_alertPopup afterDelay:1];
 #endif

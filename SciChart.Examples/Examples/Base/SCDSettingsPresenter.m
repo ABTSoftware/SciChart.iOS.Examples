@@ -27,22 +27,29 @@
 @implementation SCDSettingsPresenter {
     SCIViewController *_settingsViewController;
     NSString *_identifier;
+    __weak SCIViewController *_presentingViewController;
 }
 
-- (instancetype)initWithSettingsItems:(NSArray<id<ISCDToolbarItem>> *)settingsItems andIdentifier:(NSString *)identifier {
+- (instancetype)initWithSettingsItems:(NSArray<id<ISCDToolbarItem>> *)settingsItems identifier:(NSString *)identifier presentingViewController:(SCIViewController *)presentingViewController {
     self = [super init];
     if (self) {
         _settingsViewController = [[SCDSettingsViewController alloc] initWithSettingsItems:settingsItems];
         _identifier = identifier;
+        _presentingViewController = presentingViewController;
         [self p_SCD_showContentView];
     }
     return self;
 }
 
+- (instancetype)initWithSettingsItems:(NSArray<id<ISCDToolbarItem>> *)settingsItems andIdentifier:(NSString *)identifier {
+    return [self initWithSettingsItems:settingsItems identifier:identifier presentingViewController:nil];
+}
+
 - (void)p_SCD_showContentView {
 #if TARGET_OS_OSX
+    NSWindow *window = _presentingViewController.view.window ?: NSApp.mainWindow;
     NSPredicate *resultPredicate = [NSPredicate predicateWithFormat:@"itemIdentifier == %@", _identifier];
-    NSArray<NSToolbarItem *> *items = [NSApp.mainWindow.toolbar.items filteredArrayUsingPredicate:resultPredicate];
+    NSArray<NSToolbarItem *> *items = [window.toolbar.items filteredArrayUsingPredicate:resultPredicate];
     SCIView *toolbarView = [items firstObject].view;
     CGRect relativeRect = toolbarView.bounds;
     relativeRect.origin.y += 20;
@@ -54,7 +61,7 @@
     [popover showRelativeToRect:relativeRect ofView:toolbarView preferredEdge:NSRectEdgeMaxY];
 #elif TARGET_OS_IOS
     _settingsViewController.modalPresentationStyle = UIModalPresentationOverCurrentContext;
-    [SCDTopViewControllerProvider.topViewController presentViewController:_settingsViewController animated:YES completion:nil];
+    [[SCDTopViewControllerProvider presentingViewControllerFor:_presentingViewController] presentViewController:_settingsViewController animated:YES completion:nil];
 #endif
 }
 

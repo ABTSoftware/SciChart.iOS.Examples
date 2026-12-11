@@ -16,6 +16,9 @@
 
 #import "SCDVitalSignsLayoutViewController.h"
 #import "SCIStackView.h"
+#if TARGET_OS_IOS
+#import "SCDTopViewControllerProvider.h"
+#endif
 
 @implementation SCDVitalSignsLayoutViewController {
     SCIView *_topView;
@@ -61,7 +64,8 @@
 #if TARGET_OS_OSX
     isPortrait = NO;
 #elif TARGET_OS_IOS
-    isPortrait = UIInterfaceOrientationIsPortrait(UIApplication.sharedApplication.statusBarOrientation);
+    // initial value only - updated from the view's own size in viewDidLayoutSubviews
+    isPortrait = SCDTopViewControllerProvider.isWindowPortrait;
 #endif
     
     [self p_SCD_updateConstraints];
@@ -74,11 +78,18 @@
 }
 
 #if TARGET_OS_IOS
-- (void)viewWillTransitionToSize:(CGSize)size withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator {
-    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
-    
-    isPortrait = size.height > size.width;
-    
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+
+    // The scene can be resized at any time (iPhone Duo, iPad, iPhone Mirroring), so follow the view's own size.
+    // This also covers the first layout, and size changes that don't come with a transition.
+    CGSize size = self.view.bounds.size;
+    if (size.width <= 0 || size.height <= 0) return;
+
+    BOOL portrait = size.height > size.width;
+    if (portrait == isPortrait) return;
+
+    isPortrait = portrait;
     [self p_SCD_updateConstraints];
 }
 #endif

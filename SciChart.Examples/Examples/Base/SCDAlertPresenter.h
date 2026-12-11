@@ -15,10 +15,15 @@
 //******************************************************************************
 
 #import <Foundation/Foundation.h>
+#import "SCIViewController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface SCDAlertPresenter : NSObject
+
+/// Shows the alert from `presentingViewController` (the example), so it opens in the scene the example is shown in.
+/// Falls back to the top view controller of the active scene when it's `nil` or not in a window.
+- (instancetype)initWithMessage:(NSString *)message presentingViewController:(nullable SCIViewController *)presentingViewController;
 
 - (instancetype)initWithMessage:(NSString *)message;
 
